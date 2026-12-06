@@ -789,7 +789,7 @@ MonoBehaviour:
   whole: {fileID: 1787817865}
   sliced: {fileID: 1079583942}
   sceneName: SampleScene
-  loadDelay: 5
+  loadDelay: 1.5
 --- !u!65 &801823538
 BoxCollider:
   m_ObjectHideFlags: 0

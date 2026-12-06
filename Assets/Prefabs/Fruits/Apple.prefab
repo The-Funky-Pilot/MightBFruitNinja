@@ -98,6 +98,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Fruit
   whole: {fileID: 9105361121095482130}
   sliced: {fileID: 3095217424587244888}
+  sliceSounds:
+  - {fileID: 8300000, guid: ff31c754f7efa0c4391bf4456637ae94, type: 3}
+  - {fileID: 8300000, guid: 1a90751dd617d8b4dbb0ff7b9067ae88, type: 3}
+  - {fileID: 8300000, guid: 856436ee9dddb4b4d958ef9c65dd787e, type: 3}
+  sliceVolume: 1
+  sliceParticles: {fileID: 5773685682488216640, guid: fdc61e89282dd2e4fae7c1bd9c3f79dc, type: 3}
+  particleColor: {r: 1, g: 0.8998291, b: 0.5707547, a: 1}
+  baseParticleScale: 1
+  scalePerMultiplier: 0.25
+  maxParticleScale: 3
 --- !u!1001 &2753108984131123209
 PrefabInstance:
   m_ObjectHideFlags: 0

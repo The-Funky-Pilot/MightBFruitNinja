@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour
         if (ComboMultiplier.Instance != null)
             ComboMultiplier.Instance.ResetCombo();
     }
-    public void increaseScore(Vector3 slicePosition, int basePoints = 1)
+    public int increaseScore(Vector3 slicePosition, int basePoints = 1)
     {
         int multiplier = ComboMultiplier.Instance != null
             ? ComboMultiplier.Instance.RegisterSlice(slicePosition)
@@ -39,6 +39,8 @@ public class GameManager : MonoBehaviour
  
         score += basePoints * multiplier;
         scoreText.text = score.ToString();
+
+        return multiplier; 
     }
 
    // public void increaseScore()
