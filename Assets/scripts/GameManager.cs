@@ -27,13 +27,26 @@ public class GameManager : MonoBehaviour
     {
         score = 0;
         scoreText.text = score.ToString(); 
+        
+        if (ComboMultiplier.Instance != null)
+            ComboMultiplier.Instance.ResetCombo();
     }
-
-    public void increaseScore()
+    public void increaseScore(Vector3 slicePosition, int basePoints = 1)
     {
-        score++;
+        int multiplier = ComboMultiplier.Instance != null
+            ? ComboMultiplier.Instance.RegisterSlice(slicePosition)
+            : 1;
+ 
+        score += basePoints * multiplier;
         scoreText.text = score.ToString();
     }
+
+   // public void increaseScore()
+   // {
+       // score++;
+       // scoreText.text = score.ToString();
+        
+   // }
 
     public void explode()
     {

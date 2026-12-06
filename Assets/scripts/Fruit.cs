@@ -19,7 +19,7 @@ public class Fruit : MonoBehaviour
     private void Slice(Vector3 direction, Vector3 position, float force)
     {
 
-        FindFirstObjectByType<GameManager>().increaseScore();
+        FindFirstObjectByType<GameManager>().increaseScore(transform.position);
 
         whole.SetActive(false);
         sliced.SetActive(true);
@@ -30,6 +30,8 @@ public class Fruit : MonoBehaviour
         sliced.transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
         Rigidbody[] slices = sliced.GetComponentsInChildren<Rigidbody>();
+        
+
 
         foreach (Rigidbody slice in slices)
         {

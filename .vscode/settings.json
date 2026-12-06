@@ -60,11 +60,13 @@
         "*.asset": "yaml",
         "*.meta": "yaml",
         "*.prefab": "yaml",
-        "*.unity": "yaml"
+        "*.unity": "yaml",
     },
     "explorer.fileNesting.enabled": true,
     "explorer.fileNesting.patterns": {
-        "*.sln": "*.csproj"
+        "*.sln": "*.csproj",
+        "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "MightBFruitNinja - Copy.slnx"
+    "dotnet.defaultSolution": "MightBFruitNinja.slnx",
+    "dotnet.enableWorkspaceBasedDevelopment": false
 }

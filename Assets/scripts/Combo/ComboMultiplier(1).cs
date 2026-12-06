@@ -16,8 +16,9 @@ public class ComboMultiplier : MonoBehaviour
     [Tooltip("Max seconds between slices for the combo to keep building.")]
     [SerializeField, Min(0.05f)] private float comboWindow = 1.0f;
 
-    [Tooltip("Slices in a streak needed to gain one multiplier level.")]
-    [SerializeField, Min(1)] private int slicesPerLevel = 2;
+    [Tooltip("Extra slices needed for each multiplier level. The first slice is always x1. " +
+             "1 = 2nd slice gives x2, 3rd gives x3. 2 = 3rd slice gives x2, 5th gives x3.")]
+    [SerializeField, Min(1)] private int slicesPerLevel = 1;
 
     [SerializeField, Min(1)] private int maxMultiplier = 10;
 
@@ -112,7 +113,7 @@ public class ComboMultiplier : MonoBehaviour
             depleteProgress -= depleteTimePerLevel;
             SetMultiplier(Multiplier - 1);
             // Keep the streak consistent with the new level so rebuilding feels fair.
-            Streak = (Multiplier - 1) * slicesPerLevel;
+            Streak = 1 + (Multiplier - 1) * slicesPerLevel;
             if (Multiplier <= 1) ResetCombo();
         }
     }
@@ -123,12 +124,13 @@ public class ComboMultiplier : MonoBehaviour
     public int RegisterSlice(Vector3 worldPosition)
     {
         // Slicing again during the drain phase refills the timer; streak resumes from the current level.
-        Streak = Mathf.Min(Streak + 1, (maxMultiplier - 1) * slicesPerLevel);
+        Streak = Mathf.Min(Streak + 1, 1 + (maxMultiplier - 1) * slicesPerLevel);
         timeSinceSlice = 0f;
         depleteProgress = 0f;
 
         int previous = Multiplier;
-        SetMultiplier(Mathf.Min(maxMultiplier, 1 + Streak / slicesPerLevel));
+        // Streak 1 = x1 (first slice never gets a bonus), then +1x every slicesPerLevel slices.
+        SetMultiplier(Mathf.Min(maxMultiplier, 1 + (Streak - 1) / slicesPerLevel));
 
         bool shouldPopup = Multiplier >= minMultiplierForPopup &&
                            (popupOnEverySlice || Multiplier > previous);
