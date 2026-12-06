@@ -95,6 +95,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8836c3e1adfc57d4690f61cd4272a13e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  exploisonSounds:
+  - {fileID: 8300000, guid: 9d56cb836a6da8040872a4cee9329a32, type: 3}
+  explosionVolume: 0.686
 --- !u!1001 &5572734097135955232
 PrefabInstance:
   m_ObjectHideFlags: 0
