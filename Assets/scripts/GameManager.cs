@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEditor;
 
 public class GameManager : MonoBehaviour
 {
@@ -73,6 +74,12 @@ public class GameManager : MonoBehaviour
             finalScoreText.text = "Score: " + score;
 
         deathScreen.SetActive(true);
+    }
+    
+    public void LoadMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Menu");   // change to your scene's name
     }
 
     // Hook this up to the Restart button's OnClick
