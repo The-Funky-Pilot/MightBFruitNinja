@@ -97,7 +97,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   exploisonSounds:
   - {fileID: 8300000, guid: 9d56cb836a6da8040872a4cee9329a32, type: 3}
-  explosionVolume: 0.686
+  explosionVolume: 0.123
 --- !u!1001 &5572734097135955232
 PrefabInstance:
   m_ObjectHideFlags: 0

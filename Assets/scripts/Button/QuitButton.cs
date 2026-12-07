@@ -13,13 +13,26 @@ public class QuitButton : MonoBehaviour
     private Rigidbody fruitRigidbody;
     private Collider fruitCollider;
     private bool hasBeenSliced;
+    
+    [Header("Audio")]
+    public AudioClip[] sliceSounds;
+    [Range(0f, 1f)] public float sliceVolume = 1f;
 
     private void Awake()
     {
         fruitRigidbody = GetComponent<Rigidbody>();
         fruitCollider = GetComponent<Collider>();
     }
+    
+    private void PlaySliceSound()
+    {
+        if (sliceSounds == null || sliceSounds.Length == 0) return;
 
+        AudioClip clip = sliceSounds[UnityEngine.Random.Range(0, sliceSounds.Length)];
+        Vector3 pos = Camera.main != null ? Camera.main.transform.position : transform.position;
+        AudioSource.PlayClipAtPoint(clip, pos, sliceVolume);
+    }
+    
     private void Slice(Vector3 direction, Vector3 position, float force)
     {
         if (hasBeenSliced) return;
@@ -27,6 +40,8 @@ public class QuitButton : MonoBehaviour
 
         whole.SetActive(false);
         sliced.SetActive(true);
+        
+        PlaySliceSound();
 
         fruitCollider.enabled = false;
 
@@ -45,9 +60,12 @@ public class QuitButton : MonoBehaviour
 
         StartCoroutine(QuitAfterDelay());
     }
+    
+    
 
     private IEnumerator QuitAfterDelay()
     {
+        
         // Realtime, so it still works if Time.timeScale is 0.
         yield return new WaitForSecondsRealtime(quitDelay);
 

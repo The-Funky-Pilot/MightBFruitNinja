@@ -16,11 +16,24 @@ public class Button : MonoBehaviour
     private Rigidbody fruitRigidbody;
     private Collider fruitCollider;
     private bool hasBeenSliced;
+    
+    [Header("Audio")]
+    public AudioClip[] sliceSounds;
+    [Range(0f, 1f)] public float sliceVolume = 1f;
 
     private void Awake()
     {
         fruitRigidbody = GetComponent<Rigidbody>();
         fruitCollider = GetComponent<Collider>();
+    }
+    
+    private void PlaySliceSound()
+    {
+        if (sliceSounds == null || sliceSounds.Length == 0) return;
+
+        AudioClip clip = sliceSounds[UnityEngine.Random.Range(0, sliceSounds.Length)];
+        Vector3 pos = Camera.main != null ? Camera.main.transform.position : transform.position;
+        AudioSource.PlayClipAtPoint(clip, pos, sliceVolume);
     }
 
     private void Slice(Vector3 direction, Vector3 position, float force)
@@ -30,6 +43,8 @@ public class Button : MonoBehaviour
 
         whole.SetActive(false);
         sliced.SetActive(true);
+        
+        PlaySliceSound();
 
         fruitCollider.enabled = false;
 
@@ -60,6 +75,8 @@ public class Button : MonoBehaviour
                            "'. Check the spelling and add it in File > Build Settings.", this);
             yield break;
         }
+        
+       
 
         Time.timeScale = 1f;
 

@@ -56,6 +56,8 @@ public class Fruit : MonoBehaviour
         ps.transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
         ps.Play();
+        
+        Destroy(ps.gameObject, main.duration + main.startLifetime.constantMax);
     }
     
     private void Slice(Vector3 direction, Vector3 position, float force)
