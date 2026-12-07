@@ -62,7 +62,8 @@ public class Button : MonoBehaviour
         }
 
         Time.timeScale = 1f;
-        SceneManager.LoadScene(sceneName);
+
+        SceneFader.LoadScene("SampleScene");
     }
 
     private void OnTriggerEnter(Collider other)

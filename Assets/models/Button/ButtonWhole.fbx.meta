@@ -3,7 +3,17 @@ guid: 61608df3365ab764aa1475d5438c9861
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ButtonFace
+    second: {fileID: 2100000, guid: 0f375b18bea7d72459245afe8a690bb8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ButtonFrame
+    second: {fileID: 2100000, guid: 08630f2d7a543c0439cd8fcc6f10a061, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
