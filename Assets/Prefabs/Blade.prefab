@@ -186,8 +186,8 @@ GameObject:
   - component: {fileID: 7670784171100488566}
   - component: {fileID: 2070460781878477170}
   - component: {fileID: 5425791622199937879}
-  - component: {fileID: 8971731067906438030}
-  - component: {fileID: 5396200081750575969}
+  - component: {fileID: 1464991430762324279}
+  - component: {fileID: 2619317360663564920}
   m_Layer: 0
   m_Name: Blade
   m_TagString: Player
@@ -387,7 +387,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2.7, z: 1}
   m_Center: {x: 0, y: 1.85, z: 0}
---- !u!82 &8971731067906438030
+--- !u!82 &1464991430762324279
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -484,7 +484,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &5396200081750575969
+--- !u!114 &2619317360663564920
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
